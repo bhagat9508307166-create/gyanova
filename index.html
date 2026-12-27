@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gyanova — Learn More. Grow More. Earn More. Technology, education and practical online earning guides in Hindi and English.">
+<meta name="theme-color" content="#101b3f">
+<title>Gyanova | Learn More. Grow More. Earn More.</title>
+<style>
+:root{--navy:#101b3f;--blue:#3157d5;--cyan:#20c5c8;--ink:#17213b;--muted:#68738d;--bg:#f5f7fc;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #07102b30}
+.nav{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:18px;align-items:center}nav a{color:#e8edff;text-decoration:none;font-size:14px}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--cyan);color:#08213a;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(125deg,#101b3f 0%,#243e91 65%,#167f9a 100%);color:white;padding:65px 20px 72px}
+.hero-inner{max-width:1120px;margin:auto}.eyebrow{color:#8ff3ed;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.12;margin:12px 0 16px;max-width:720px}
+.hero p{font-size:18px;color:#e0e8ff;max-width:650px;margin:0 0 24px}
+.hero .btn{display:inline-block;text-decoration:none;padding:13px 19px}
+.wrap{max-width:1120px;margin:auto;padding:42px 20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+h2{font-size:29px;margin:0 0 6px}.sub{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid #e8ecf5;border-radius:17px;padding:23px;box-shadow:0 7px 24px #1c2d5510}
+.icon{font-size:30px}.card h3{margin:9px 0 7px;font-size:20px}.card p{margin:0;color:var(--muted)}
+.featured{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.article{background:white;border:1px solid #e8ecf5;border-radius:16px;padding:20px}
+.tag{display:inline-block;background:#eaf8f8;color:#087d82;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700}
+.article h3{margin:12px 0 8px}.article p{color:var(--muted);margin:0 0 12px}
+.searchbar{display:flex;gap:8px;max-width:520px;width:100%}.searchbar input{flex:1;min-width:0;border:1px solid #dce2ef;border-radius:10px;padding:12px;font-size:15px}
+.note{background:#eaf0ff;border-left:4px solid var(--blue);padding:15px 17px;border-radius:10px;color:#27375f}
+footer{background:#0b1431;color:#dbe3ff;padding:28px 20px;text-align:center}footer p{margin:5px}
+.small{font-size:13px;color:#aebbe0}
+[hidden]{display:none!important}
+@media(max-width:760px){nav{gap:10px}nav a{font-size:12px}.grid{grid-template-columns:1fr}.featured{grid-template-columns:1fr}.hero{padding:48px 20px}.section-head{display:block}.section-head .searchbar{margin-top:15px}}
+@media(max-width:430px){.nav{padding:12px}.brand{font-size:22px}nav a:nth-child(2){display:none}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="brand">Gyan<span>ova</span></div>
+  <nav>
+   <a href="#topics" data-en="Explore" data-hi="जानकारी">Explore</a>
+   <a href="#articles" data-en="Articles" data-hi="लेख">Articles</a>
+   <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+   <button id="langBtn" type="button" aria-label="Switch language">हिंदी</button>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow" data-en="Your knowledge, your growth" data-hi="आपका ज्ञान, आपकी तरक्की">Your knowledge, your growth</div>
+  <h1 data-en="Learn More. Grow More. Earn More." data-hi="ज्यादा सीखें। आगे बढ़ें। बेहतर कमाएँ।">Learn More. Grow More. Earn More.</h1>
+  <p data-en="Simple and useful guides on technology, education and online earning — in Hindi and English." data-hi="टेक्नोलॉजी, शिक्षा और ऑनलाइन कमाई की आसान व उपयोगी जानकारी — हिंदी और अंग्रेज़ी में।">Simple and useful guides on technology, education and online earning — in Hindi and English.</p>
+  <a class="btn" href="#topics" data-en="Explore Gyanova →" data-hi="Gyanova देखें →">Explore Gyanova →</a>
+ </div>
+</section>
+
+<section class="wrap" id="topics">
+ <div class="section-head">
+  <div><h2 data-en="Explore topics" data-hi="विषय चुनें">Explore topics</h2><p class="sub" data-en="Knowledge that helps you take your next step." data-hi="ऐसी जानकारी जो आपको आगे बढ़ने में मदद करे।">Knowledge that helps you take your next step.</p></div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="icon">💻</div><h3 data-en="Technology" data-hi="टेक्नोलॉजी">Technology</h3><p data-en="Phones, AI, apps, internet, gadgets and useful digital tips." data-hi="मोबाइल, AI, ऐप, इंटरनेट, गैजेट और उपयोगी डिजिटल टिप्स।">Phones, AI, apps, internet, gadgets and useful digital tips.</p></div>
+  <div class="card"><div class="icon">🎓</div><h3 data-en="Education" data-hi="शिक्षा">Education</h3><p data-en="Learning resources, career guidance, scholarships and skills." data-hi="पढ़ाई के संसाधन, करियर मार्गदर्शन, स्कॉलरशिप और नई स्किल।">Learning resources, career guidance, scholarships and skills.</p></div>
+  <div class="card"><div class="icon">💰</div><h3 data-en="Online Earning" data-hi="ऑनलाइन कमाई">Online Earning</h3><p data-en="Practical ideas for freelancing, websites, content and digital business." data-hi="फ्रीलांसिंग, वेबसाइट, कंटेंट और डिजिटल बिजनेस के व्यावहारिक तरीके।">Practical ideas for freelancing, websites, content and digital business.</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="articles">
+ <div class="section-head">
+  <div><h2 data-en="Start learning" data-hi="सीखना शुरू करें">Start learning</h2><p class="sub" data-en="Starter guides for the Gyanova community." data-hi="Gyanova समुदाय के लिए शुरुआती गाइड।">Starter guides for the Gyanova community.</p></div>
+  <div class="searchbar"><input id="search" type="search" placeholder="Search topics..." aria-label="Search articles"><button id="searchBtn" data-en="Search" data-hi="खोजें">Search</button></div>
+ </div>
+ <div class="featured" id="articleList">
+  <article class="article" data-keywords="ai artificial intelligence एआई टेक्नोलॉजी technology">
+   <span class="tag" data-en="Technology" data-hi="टेक्नोलॉजी">Technology</span>
+   <h3 data-en="What is Artificial Intelligence (AI)?" data-hi="आर्टिफिशियल इंटेलिजेंस (AI) क्या है?">What is Artificial Intelligence (AI)?</h3>
+   <p data-en="AI is technology that helps computers perform tasks such as understanding language, recognizing images and assisting with work. Learn the basics before choosing an AI tool." data-hi="AI ऐसी तकनीक है जो कंप्यूटर को भाषा समझने, तस्वीर पहचानने और काम में मदद करने जैसे कार्य करने में सक्षम बनाती है। किसी AI टूल को चुनने से पहले इसकी बुनियादी बातें समझें।">AI is technology that helps computers perform tasks such as understanding language, recognizing images and assisting with work. Learn the basics before choosing an AI tool.</p>
+  </article>
+  <article class="article" data-keywords="online learning education पढ़ाई शिक्षा skill">
+   <span class="tag" data-en="Education" data-hi="शिक्षा">Education</span>
+   <h3 data-en="How to build a learning habit" data-hi="सीखने की आदत कैसे बनाएँ">How to build a learning habit</h3>
+   <p data-en="Choose one skill, set a small daily target, practise consistently and track your progress. Free learning resources can help you get started." data-hi="एक स्किल चुनें, रोज़ का छोटा लक्ष्य रखें, लगातार अभ्यास करें और अपनी प्रगति लिखें। मुफ्त ऑनलाइन संसाधनों से शुरुआत की जा सकती है।">Choose one skill, set a small daily target, practise consistently and track your progress. Free learning resources can help you get started.</p>
+  </article>
+  <article class="article" data-keywords="online earning freelancing कमाई पैसा">
+   <span class="tag" data-en="Online Earning" data-hi="ऑनलाइन कमाई">Online Earning</span>
+   <h3 data-en="Start freelancing with a skill" data-hi="एक स्किल से फ्रीलांसिंग शुरू करें">Start freelancing with a skill</h3>
+   <p data-en="Build a small portfolio, describe your service clearly and begin with realistic projects. Avoid platforms or people asking for upfront fees to guarantee a job." data-hi="एक छोटा पोर्टफोलियो बनाएँ, अपनी सेवा साफ़-साफ़ बताएँ और छोटे प्रोजेक्ट से शुरुआत करें। नौकरी की गारंटी के नाम पर पहले पैसे माँगने वालों से सावधान रहें।">Build a small portfolio, describe your service clearly and begin with realistic projects. Avoid platforms or people asking for upfront fees to guarantee a job.</p>
+  </article>
+ </div>
+ <p id="noResults" class="note" hidden data-en="No matching articles found. Try another keyword." data-hi="इस शब्द से जुड़ा लेख नहीं मिला। कोई दूसरा शब्द खोजें।">No matching articles found. Try another keyword.</p>
+</section>
+
+<section class="wrap" id="about">
+ <div class="note"><strong data-en="About Gyanova" data-hi="Gyanova के बारे में">About Gyanova</strong><br>
+ <span data-en="Gyanova is a learning-first platform sharing accessible information about technology, education and online earning. We aim to explain topics clearly and encourage readers to verify important details before acting." data-hi="Gyanova एक सीखने पर केंद्रित प्लेटफॉर्म है, जहाँ टेक्नोलॉजी, शिक्षा और ऑनलाइन कमाई की आसान जानकारी साझा की जाती है। हमारा उद्देश्य विषयों को स्पष्ट रूप से समझाना और ज़रूरी फैसले लेने से पहले जानकारी की पुष्टि करने के लिए प्रेरित करना है।">Gyanova is a learning-first platform sharing accessible information about technology, education and online earning. We aim to explain topics clearly and encourage readers to verify important details before acting.</span></div>
+</section>
+</main>
+<footer>
+ <div class="brand">Gyan<span>ova</span></div>
+ <p data-en="Learn More. Grow More. Earn More." data-hi="ज्यादा सीखें। आगे बढ़ें। बेहतर कमाएँ।">Learn More. Grow More. Earn More.</p>
+ <p class="small">© <span id="year"></span> Gyanova. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights reserved.</span></p>
+ <p class="small" data-en="Educational information only. Always verify offers, fees and official announcements." data-hi="यह वेबसाइट शैक्षिक जानकारी के लिए है। किसी भी ऑफर, फीस या आधिकारिक घोषणा की पुष्टि अवश्य करें।">Educational information only. Always verify offers, fees and official announcements.</p>
+</footer>
+<script>
+let lang='en';
+const btn=document.getElementById('langBtn');
+function setLanguage(next){
+ lang=next; document.documentElement.lang=lang;
+ document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});
+ btn.textContent=lang==='en'?'हिंदी':'English';
+ document.getElementById('search').placeholder=lang==='en'?'Search topics...':'विषय खोजें...';
+}
+btn.addEventListener('click',()=>setLanguage(lang==='en'?'hi':'en'));
+document.getElementById('year').textContent=new Date().getFullYear();
+function doSearch(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ let visible=0;
+ document.querySelectorAll('#articleList article').forEach(card=>{
+  const match=!q || (card.innerText+' '+card.dataset.keywords).toLowerCase().includes(q);
+  card.hidden=!match;if(match)visible++;
+ });
+ document.getElementById('noResults').hidden=visible>0;
+}
+document.getElementById('searchBtn').addEventListener('click',doSearch);
+document.getElementById('search').addEventListener('input',doSearch);
+</script>
+</body>
+</html>
