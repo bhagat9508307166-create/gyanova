@@ -1,21 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Gyanova provides technology,
-education and online earning knowledge in Hindi and English.">
+<meta name="description" content="Gyanova - Explore technology, AI, education, digital skills and online earning guides in Hindi and English.">
 
-<meta name="keywords" content="Gyanova, Technology, Education,
-AI, Online Earning, Hindi Learning">
+<meta name="keywords" content="Gyanova, Technology, AI, Education, Online Earning, Digital Skills, Hindi Learning">
 
-<meta name="author" content="Gyanova Team">
+<meta name="author" content="Gyanova">
 
 <meta name="theme-color" content="#101b3f">
 
-<title>Gyanova - Learn More. Grow More. Earn More.</title>
+<title>Gyanova | Learn More. Grow More. Earn More.</title>
 
 <style>
 
@@ -24,18 +21,29 @@ AI, Online Earning, Hindi Learning">
 --blue:#3157d5;
 --cyan:#20c5c8;
 --bg:#f5f7fc;
+--card:#ffffff;
 --ink:#17213b;
 --muted:#68738d;
+--border:#e8ecf5;
+}
+
+body.dark {
+--bg:#090f20;
+--card:#131e38;
+--ink:#f2f5ff;
+--muted:#aab6d0;
+--border:#263553;
 }
 
 * {
-box-sizing:border-box;
 margin:0;
 padding:0;
+box-sizing:border-box;
 }
 
 html {
 scroll-behavior:smooth;
+scroll-padding-top:90px;
 }
 
 body {
@@ -43,6 +51,26 @@ font-family:Arial,sans-serif;
 background:var(--bg);
 color:var(--ink);
 line-height:1.7;
+transition:.3s;
+}
+
+a {
+color:inherit;
+}
+
+button {
+cursor:pointer;
+font-family:inherit;
+}
+
+.progress {
+height:4px;
+background:var(--cyan);
+width:0;
+position:fixed;
+top:0;
+left:0;
+z-index:999;
 }
 
 header {
@@ -51,22 +79,23 @@ color:white;
 position:sticky;
 top:0;
 z-index:100;
+box-shadow:0 5px 20px #0002;
 }
 
 .nav {
 max-width:1150px;
 margin:auto;
-padding:16px 20px;
+padding:14px 20px;
 display:flex;
 justify-content:space-between;
 align-items:center;
-flex-wrap:wrap;
 gap:15px;
 }
 
 .brand {
 font-size:29px;
 font-weight:bold;
+letter-spacing:1px;
 }
 
 .brand span {
@@ -77,7 +106,6 @@ nav {
 display:flex;
 align-items:center;
 gap:18px;
-flex-wrap:wrap;
 }
 
 nav a {
@@ -86,20 +114,34 @@ text-decoration:none;
 font-size:14px;
 }
 
-button,.btn {
-border:none;
-background:var(--cyan);
-color:#08213a;
-padding:11px 18px;
+nav a:hover {
+color:var(--cyan);
+}
+
+.nav-actions {
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.nav-btn {
+border:1px solid #ffffff55;
+background:#ffffff12;
+color:white;
+padding:9px 12px;
 border-radius:8px;
-font-weight:bold;
-cursor:pointer;
+}
+
+.menu-btn {
+display:none;
 }
 
 .hero {
-background:linear-gradient(125deg,#101b3f,#3157d5,#167f9a);
+background:linear-gradient(125deg,#101b3f,#3157d5,#087f96);
 color:white;
-padding:85px 20px;
+padding:90px 20px;
+position:relative;
+overflow:hidden;
 }
 
 .hero-inner,.wrap {
@@ -107,30 +149,70 @@ max-width:1150px;
 margin:auto;
 }
 
+.hero-inner {
+position:relative;
+z-index:2;
+}
+
+.hero-label {
+color:#7ffcff;
+font-weight:bold;
+letter-spacing:3px;
+}
+
 .hero h1 {
-font-size:clamp(35px,6vw,60px);
+font-size:clamp(36px,6vw,65px);
 line-height:1.2;
-margin:15px 0;
+margin:20px 0;
+max-width:800px;
 }
 
 .hero p {
 font-size:18px;
 color:#e0e8ff;
+max-width:650px;
 }
 
-.hero .btn {
+.btn {
 display:inline-block;
-margin-top:25px;
+background:var(--cyan);
+color:#08213a;
+padding:13px 22px;
+border-radius:9px;
+font-weight:bold;
 text-decoration:none;
+border:none;
+margin-top:25px;
+}
+
+.btn:hover {
+transform:translateY(-3px);
+}
+
+.hero-stats {
+display:flex;
+gap:35px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.stat strong {
+display:block;
+font-size:23px;
+}
+
+.stat span {
+color:#dce6ff;
+font-size:13px;
 }
 
 .wrap {
-padding:55px 20px;
+padding:60px 20px;
 }
 
 .section-title {
 font-size:30px;
-margin-bottom:10px;
+margin-bottom:8px;
 }
 
 .sub {
@@ -145,24 +227,22 @@ gap:22px;
 }
 
 .card,.article {
-background:white;
-padding:25px;
+background:var(--card);
+border:1px solid var(--border);
 border-radius:16px;
-border:1px solid #e8ecf5;
-box-shadow:0 5px 20px #1c2d5510;
-}
-
-.card {
+padding:25px;
+box-shadow:0 5px 20px #1c2d5509;
 transition:.3s;
 }
 
-.card:hover {
-transform:translateY(-6px);
+.card:hover,.article:hover {
+transform:translateY(-5px);
+box-shadow:0 12px 30px #1c2d5518;
 }
 
 .icon {
-font-size:40px;
-margin-bottom:10px;
+font-size:42px;
+margin-bottom:12px;
 }
 
 .card h3 {
@@ -174,14 +254,25 @@ color:var(--muted);
 margin:12px 0;
 }
 
+.primary-btn {
+background:var(--blue);
+color:white;
+border:none;
+padding:10px 17px;
+border-radius:8px;
+font-weight:bold;
+margin-top:10px;
+}
+
 .featured {
 display:grid;
 grid-template-columns:repeat(2,1fr);
-gap:20px;
+gap:22px;
 }
 
 .tag {
-background:#eaf8f8;
+display:inline-block;
+background:#e5f8f8;
 color:#087d82;
 padding:5px 12px;
 border-radius:20px;
@@ -189,8 +280,63 @@ font-size:12px;
 font-weight:bold;
 }
 
+body.dark .tag {
+background:#173c45;
+color:#79e8ed;
+}
+
 .article h3 {
 margin-top:15px;
+font-size:20px;
+}
+
+.article-actions {
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:12px;
+}
+
+.read-btn,.share-btn {
+padding:10px 14px;
+border-radius:8px;
+border:none;
+font-weight:bold;
+}
+
+.read-btn {
+background:var(--blue);
+color:white;
+}
+
+.share-btn {
+background:var(--bg);
+color:var(--ink);
+border:1px solid var(--border);
+}
+
+.details {
+display:none;
+margin-top:20px;
+border-top:1px solid var(--border);
+padding-top:15px;
+}
+
+.details.show {
+display:block;
+}
+
+.details h4 {
+margin-top:18px;
+}
+
+.details ul {
+padding-left:22px;
+color:var(--muted);
+}
+
+.details li {
+margin:7px 0;
 }
 
 .searchbar {
@@ -201,70 +347,137 @@ margin:25px 0;
 
 .searchbar input {
 flex:1;
-padding:14px;
-border:1px solid #dce2ef;
+padding:15px;
+border:1px solid var(--border);
 border-radius:9px;
+background:var(--card);
+color:var(--ink);
 font-size:16px;
 min-width:0;
 }
 
-.details {
-display:none;
-margin-top:15px;
-border-top:1px solid #eee;
-padding-top:15px;
-}
-
-.details.show {
-display:block;
-}
-
-.details h4 {
-margin-top:15px;
+.searchbar button {
+padding:12px 18px;
+border:none;
+border-radius:9px;
+background:var(--blue);
+color:white;
+font-weight:bold;
 }
 
 .note {
-background:#eaf0ff;
-padding:25px;
+background:var(--card);
+padding:30px;
 border-left:5px solid var(--blue);
-border-radius:10px;
+border-radius:12px;
+border-top:1px solid var(--border);
+border-right:1px solid var(--border);
+border-bottom:1px solid var(--border);
+}
+
+.note p {
+color:var(--muted);
+margin-top:12px;
+}
+
+.newsletter {
+background:linear-gradient(120deg,#101b3f,#3157d5);
+padding:40px;
+border-radius:18px;
+color:white;
+text-align:center;
+}
+
+.newsletter h2 {
+font-size:28px;
+}
+
+.newsletter p {
+color:#dce6ff;
+margin:10px 0;
 }
 
 footer {
 background:#0b1431;
 color:white;
+padding:45px 20px;
 text-align:center;
-padding:35px 15px;
+}
+
+footer .brand {
+margin-bottom:10px;
+}
+
+.footer-links {
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin:20px 0;
 }
 
 footer a {
 color:var(--cyan);
 text-decoration:none;
-margin:8px;
 }
 
 .small {
 font-size:13px;
 color:#aebbe0;
-margin-top:10px;
+margin-top:15px;
+}
+
+#topBtn {
+position:fixed;
+bottom:25px;
+right:20px;
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+background:var(--cyan);
+color:#08213a;
+font-size:22px;
+display:none;
+z-index:99;
 }
 
 [hidden] {
 display:none!important;
 }
 
-@media(max-width:750px) {
+@media(max-width:800px) {
+
+.nav {
+flex-wrap:wrap;
+}
+
+.menu-btn {
+display:block;
+}
+
+nav {
+display:none;
+width:100%;
+flex-direction:column;
+align-items:flex-start;
+padding:15px 0;
+}
+
+nav.open {
+display:flex;
+}
+
+nav a {
+padding:5px 0;
+}
 
 .grid,.featured {
 grid-template-columns:1fr;
 }
 
-nav {
-gap:10px;
-}
-
 .hero {
-padding:55px 20px;
+padding:65px 20px;
 }
 
 .searchbar {
@@ -275,13 +488,18 @@ flex-wrap:wrap;
 flex-basis:100%;
 }
 
+.newsletter {
+padding:30px 20px;
+}
+
 }
 
 </style>
-
 </head>
 
 <body>
+
+<div class="progress" id="progress"></div>
 
 <header>
 
@@ -291,19 +509,29 @@ flex-basis:100%;
 Gyan<span>ova</span>
 </div>
 
-<nav>
+<nav id="navigation">
 
 <a href="#home" data-en="Home" data-hi="होम">Home</a>
 
-<a href="#topics" data-en="Topics" data-hi="विषय">Topics</a>
+<a href="#topics" data-en="Categories" data-hi="कैटेगरी">Categories</a>
 
 <a href="#articles" data-en="Articles" data-hi="लेख">Articles</a>
 
-<a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+<a href="about.html" data-en="About Us" data-hi="हमारे बारे में">About Us</a>
 
-<button id="langBtn">हिंदी</button>
+<a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
 
 </nav>
+
+<div class="nav-actions">
+
+<button class="nav-btn" id="langBtn">हिंदी</button>
+
+<button class="nav-btn" id="themeBtn" aria-label="Toggle theme">🌙</button>
+
+<button class="nav-btn menu-btn" id="menuBtn">☰</button>
+
+</div>
 
 </div>
 
@@ -315,12 +543,7 @@ Gyan<span>ova</span>
 
 <div class="hero-inner">
 
-<p data-en="WELCOME TO GYANOVA"
-data-hi="GYANOVA में आपका स्वागत है">
-
-WELCOME TO GYANOVA
-
-</p>
+<div class="hero-label">WELCOME TO GYANOVA</div>
 
 <h1 data-en="Learn More. Grow More. Earn More."
 data-hi="ज्यादा सीखें। आगे बढ़ें। बेहतर कमाएँ।">
@@ -329,20 +552,39 @@ Learn More. Grow More. Earn More.
 
 </h1>
 
-<p data-en="Discover Technology, Education and Online Earning."
-data-hi="टेक्नोलॉजी, शिक्षा और ऑनलाइन कमाई की नई दुनिया जानें।">
+<p data-en="Explore the world of technology, education and digital opportunities. Your journey towards knowledge starts here."
+data-hi="टेक्नोलॉजी, शिक्षा और डिजिटल अवसरों की दुनिया को जानें। ज्ञान की ओर आपकी यात्रा यहाँ से शुरू होती है।">
 
-Discover Technology, Education and Online Earning.
+Explore the world of technology, education and digital opportunities. Your journey towards knowledge starts here.
 
 </p>
 
 <a href="#topics" class="btn"
-data-en="Explore Now →"
-data-hi="अभी देखें →">
+data-en="Explore Knowledge →"
+data-hi="ज्ञान की दुनिया देखें →">
 
-Explore Now →
+Explore Knowledge →
 
 </a>
+
+<div class="hero-stats">
+
+<div class="stat">
+<strong>3+</strong>
+<span>Knowledge Categories</span>
+</div>
+
+<div class="stat">
+<strong>100%</strong>
+<span>Learning Focus</span>
+</div>
+
+<div class="stat">
+<strong>24/7</strong>
+<span>Open Platform</span>
+</div>
+
+</div>
 
 </div>
 
@@ -360,10 +602,10 @@ Explore Categories
 </h2>
 
 <p class="sub"
-data-en="Choose your favourite topic and start learning."
-data-hi="अपना पसंदीदा विषय चुनें और सीखना शुरू करें।">
+data-en="Choose your favourite topic and discover something new."
+data-hi="अपना पसंदीदा विषय चुनें और कुछ नया सीखें।">
 
-Choose your favourite topic and start learning.
+Choose your favourite topic and discover something new.
 
 </p>
 
@@ -373,21 +615,17 @@ Choose your favourite topic and start learning.
 
 <div class="icon">💻</div>
 
-<h3 data-en="Technology"
-data-hi="टेक्नोलॉजी">Technology</h3>
+<h3 data-en="Technology" data-hi="टेक्नोलॉजी">Technology</h3>
 
-<p data-en="AI, Mobile, Internet, Apps and Gadgets."
-data-hi="AI, मोबाइल, इंटरनेट, ऐप और गैजेट की जानकारी।">
+<p data-en="AI, mobile, internet, applications and modern gadgets."
+data-hi="AI, मोबाइल, इंटरनेट, ऐप और आधुनिक गैजेट की जानकारी।">
 
-AI, Mobile, Internet, Apps and Gadgets.
+AI, mobile, internet, applications and modern gadgets.
 
 </p>
 
-<button onclick="filterCategory('technology')"
-data-en="Explore →" data-hi="देखें →">
-
+<button class="primary-btn" onclick="filterCategory('technology')">
 Explore →
-
 </button>
 
 </div>
@@ -397,21 +635,17 @@ Explore →
 
 <div class="icon">🎓</div>
 
-<h3 data-en="Education"
-data-hi="शिक्षा">Education</h3>
+<h3 data-en="Education" data-hi="शिक्षा">Education</h3>
 
-<p data-en="Study, Career, Skills and Scholarships."
-data-hi="पढ़ाई, करियर, स्किल और स्कॉलरशिप।">
+<p data-en="Learning, career guidance, skills and scholarships."
+data-hi="पढ़ाई, करियर मार्गदर्शन, स्किल और स्कॉलरशिप।">
 
-Study, Career, Skills and Scholarships.
+Learning, career guidance, skills and scholarships.
 
 </p>
 
-<button onclick="filterCategory('education')"
-data-en="Explore →" data-hi="देखें →">
-
+<button class="primary-btn" onclick="filterCategory('education')">
 Explore →
-
 </button>
 
 </div>
@@ -421,21 +655,17 @@ Explore →
 
 <div class="icon">💰</div>
 
-<h3 data-en="Online Earning"
-data-hi="ऑनलाइन कमाई">Online Earning</h3>
+<h3 data-en="Online Earning" data-hi="ऑनलाइन कमाई">Online Earning</h3>
 
-<p data-en="Freelancing, Websites and Online Business."
-data-hi="फ्रीलांसिंग, वेबसाइट और ऑनलाइन बिजनेस।">
+<p data-en="Freelancing, digital business and online opportunities."
+data-hi="फ्रीलांसिंग, डिजिटल बिजनेस और ऑनलाइन अवसर।">
 
-Freelancing, Websites and Online Business.
+Freelancing, digital business and online opportunities.
 
 </p>
 
-<button onclick="filterCategory('earning')"
-data-en="Explore →" data-hi="देखें →">
-
+<button class="primary-btn" onclick="filterCategory('earning')">
 Explore →
-
 </button>
 
 </div>
@@ -456,10 +686,10 @@ Latest Articles
 </h2>
 
 <p class="sub"
-data-en="Knowledge is the key to success."
-data-hi="ज्ञान ही सफलता की कुंजी है।">
+data-en="Discover useful knowledge and practical guides."
+data-hi="उपयोगी जानकारी और आसान गाइड पढ़ें।">
 
-Knowledge is the key to success.
+Discover useful knowledge and practical guides.
 
 </p>
 
@@ -470,22 +700,15 @@ type="search"
 placeholder="Search articles..."
 aria-label="Search articles">
 
-<button onclick="searchArticles()"
-data-en="Search" data-hi="खोजें">
-
+<button onclick="searchArticles()">
 Search
-
 </button>
 
-<button onclick="resetArticles()"
-data-en="All Articles" data-hi="सभी लेख">
-
+<button onclick="resetArticles()">
 All Articles
-
 </button>
 
 </div>
-
 
 <div class="featured" id="articleList">
 
@@ -494,53 +717,31 @@ All Articles
 data-category="technology"
 data-keywords="AI artificial intelligence एआई टेक्नोलॉजी">
 
-<span class="tag"
-data-en="Technology" data-hi="टेक्नोलॉजी">
+<span class="tag">TECHNOLOGY</span>
 
-Technology
+<h3>What is Artificial Intelligence?</h3>
 
-</span>
+<p>Learn what AI is, how it works and how it is changing our world.</p>
 
-<h3 data-en="What is Artificial Intelligence?"
-data-hi="Artificial Intelligence क्या है?">
+<div class="article-actions">
 
-What is Artificial Intelligence?
+<button class="read-btn" onclick="toggleArticle(this)">Read Full Article</button>
 
-</h3>
+<button class="share-btn" onclick="shareArticle(this)">↗ Share</button>
 
-<p data-en="Learn what AI is, how it works and how it is changing our world."
-data-hi="जानिए AI क्या है, यह कैसे काम करता है और हमारी दुनिया को कैसे बदल रहा है।">
-
-Learn what AI is, how it works and how it is changing our world.
-
-</p>
-
-<button onclick="toggleArticle(this)"
-data-en="Read Full Article"
-data-hi="पूरा लेख पढ़ें">
-
-Read Full Article
-
-</button>
+</div>
 
 <div class="details">
 
 <h4>Artificial Intelligence क्या है?</h4>
 
-<p>
-Artificial Intelligence यानी AI एक आधुनिक तकनीक है
-जिसकी मदद से कंप्यूटर और मशीनें डेटा से सीखकर
-कई तरह के काम कर सकती हैं।
-</p>
+<p>Artificial Intelligence यानी AI एक आधुनिक तकनीक है जिसकी मदद से कंप्यूटर और मशीनें डेटा से सीखकर कई तरह के काम कर सकती हैं।</p>
 
 <h4>AI कैसे काम करता है?</h4>
 
-<p>
-AI डेटा का विश्लेषण करता है और मशीन लर्निंग जैसी
-तकनीकों की मदद से पैटर्न पहचानकर परिणाम तैयार करता है।
-</p>
+<p>AI डेटा का विश्लेषण करता है और मशीन लर्निंग जैसी तकनीकों की मदद से पैटर्न पहचानकर परिणाम तैयार करता है।</p>
 
-<h4>AI के प्रमुख उदाहरण</h4>
+<h4>AI के उदाहरण</h4>
 
 <ul>
 <li>ChatGPT</li>
@@ -567,25 +768,13 @@ AI डेटा का विश्लेषण करता है और म�
 <li>कुछ नौकरियों के काम करने का तरीका बदल सकता है।</li>
 </ul>
 
-<h4>क्या AI से पैसे कमा सकते हैं?</h4>
-
-<p>
-AI की मदद से वीडियो एडिटिंग, कंटेंट राइटिंग,
-ग्राफिक डिजाइन और डिजिटल मार्केटिंग जैसे काम किए जा सकते हैं।
-कमाई के लिए स्किल और मेहनत जरूरी है।
-</p>
-
 <h4>निष्कर्ष</h4>
 
-<p>
-AI भविष्य की महत्वपूर्ण तकनीकों में से एक है।
-इसे समझना और सही तरीके से इस्तेमाल करना सीखें।
-</p>
+<p>AI भविष्य की महत्वपूर्ण तकनीकों में से एक है। इसे समझना और सही तरीके से इस्तेमाल करना सीखें।</p>
 
-<p><strong>लेखक: Gyanova Team</strong></p>
+<strong>Gyanova Team</strong>
 
 </div>
-
 </article>
 
 
@@ -593,43 +782,25 @@ AI भविष्य की महत्वपूर्ण तकनीको�
 data-category="education"
 data-keywords="education study learning शिक्षा पढ़ाई">
 
-<span class="tag"
-data-en="Education" data-hi="शिक्षा">
+<span class="tag">EDUCATION</span>
 
-Education
+<h3>How to Build a Learning Habit</h3>
 
-</span>
+<p>Small daily steps can help you develop useful skills.</p>
 
-<h3 data-en="How to Build a Learning Habit"
-data-hi="सीखने की आदत कैसे बनाएँ?">
+<div class="article-actions">
 
-How to Build a Learning Habit
+<button class="read-btn" onclick="toggleArticle(this)">Read Full Article</button>
 
-</h3>
+<button class="share-btn" onclick="shareArticle(this)">↗ Share</button>
 
-<p data-en="Small daily steps can help you develop useful skills."
-data-hi="रोज के छोटे कदम आपको नई स्किल सीखने में मदद कर सकते हैं।">
-
-Small daily steps can help you develop useful skills.
-
-</p>
-
-<button onclick="toggleArticle(this)"
-data-en="Read Full Article"
-data-hi="पूरा लेख पढ़ें">
-
-Read Full Article
-
-</button>
+</div>
 
 <div class="details">
 
 <h4>सीखने की आदत कैसे बनाएँ?</h4>
 
-<p>
-सबसे पहले एक ऐसा विषय चुनें जिसे आप सीखना चाहते हैं।
-हर दिन उसके लिए थोड़ा समय निकालें।
-</p>
+<p>सबसे पहले एक ऐसा विषय चुनें जिसे आप सीखना चाहते हैं। हर दिन उसके लिए थोड़ा समय निकालें।</p>
 
 <h4>5 जरूरी तरीके</h4>
 
@@ -643,14 +814,11 @@ Read Full Article
 
 <h4>निष्कर्ष</h4>
 
-<p>
-नियमित अभ्यास से ज्ञान और आत्मविश्वास दोनों बढ़ते हैं।
-</p>
+<p>नियमित अभ्यास से ज्ञान और आत्मविश्वास दोनों बढ़ते हैं।</p>
 
-<p><strong>लेखक: Gyanova Team</strong></p>
+<strong>Gyanova Team</strong>
 
 </div>
-
 </article>
 
 
@@ -658,43 +826,25 @@ Read Full Article
 data-category="earning"
 data-keywords="online earning freelancing कमाई पैसा">
 
-<span class="tag"
-data-en="Online Earning" data-hi="ऑनलाइन कमाई">
+<span class="tag">ONLINE EARNING</span>
 
-Online Earning
+<h3>How to Start Freelancing</h3>
 
-</span>
+<p>Learn a skill, build a portfolio and find clients.</p>
 
-<h3 data-en="How to Start Freelancing"
-data-hi="फ्रीलांसिंग कैसे शुरू करें?">
+<div class="article-actions">
 
-How to Start Freelancing
+<button class="read-btn" onclick="toggleArticle(this)">Read Full Article</button>
 
-</h3>
+<button class="share-btn" onclick="shareArticle(this)">↗ Share</button>
 
-<p data-en="Learn a skill, build a portfolio and find clients."
-data-hi="स्किल सीखें, पोर्टफोलियो बनाएँ और ग्राहक खोजें।">
-
-Learn a skill, build a portfolio and find clients.
-
-</p>
-
-<button onclick="toggleArticle(this)"
-data-en="Read Full Article"
-data-hi="पूरा लेख पढ़ें">
-
-Read Full Article
-
-</button>
+</div>
 
 <div class="details">
 
 <h4>फ्रीलांसिंग क्या है?</h4>
 
-<p>
-फ्रीलांसिंग में आप किसी कंपनी में स्थायी नौकरी किए बिना
-अलग-अलग ग्राहकों के लिए काम करते हैं।
-</p>
+<p>फ्रीलांसिंग में आप किसी कंपनी में स्थायी नौकरी किए बिना अलग-अलग ग्राहकों के लिए काम करते हैं।</p>
 
 <h4>कौन-सी स्किल सीखें?</h4>
 
@@ -708,20 +858,13 @@ Read Full Article
 
 <h4>शुरुआत कैसे करें?</h4>
 
-<p>
-पहले एक स्किल सीखें। फिर अपने काम के नमूने तैयार करें।
-इसके बाद ग्राहकों को अपनी सेवाएँ दें।
-</p>
+<p>पहले एक स्किल सीखें। फिर अपने काम के नमूने तैयार करें। इसके बाद ग्राहकों को अपनी सेवाएँ दें।</p>
 
-<p>
-कमाई की कोई गारंटी नहीं होती।
-काम देने के नाम पर पहले पैसे माँगने वालों से सावधान रहें।
-</p>
+<p>कमाई की कोई गारंटी नहीं होती। काम देने के नाम पर पहले पैसे माँगने वालों से सावधान रहें।</p>
 
-<p><strong>लेखक: Gyanova Team</strong></p>
+<strong>Gyanova Team</strong>
 
 </div>
-
 </article>
 
 
@@ -729,38 +872,23 @@ Read Full Article
 data-category="technology"
 data-keywords="mobile phone smartphone मोबाइल">
 
-<span class="tag"
-data-en="Technology" data-hi="टेक्नोलॉजी">
+<span class="tag">TECHNOLOGY</span>
 
-Technology
+<h3>5 Useful Mobile Safety Tips</h3>
 
-</span>
+<p>Protect your smartphone and personal information.</p>
 
-<h3 data-en="5 Useful Mobile Safety Tips"
-data-hi="मोबाइल सुरक्षित रखने के 5 तरीके">
+<div class="article-actions">
 
-5 Useful Mobile Safety Tips
+<button class="read-btn" onclick="toggleArticle(this)">Read Full Article</button>
 
-</h3>
+<button class="share-btn" onclick="shareArticle(this)">↗ Share</button>
 
-<p data-en="Protect your smartphone and personal information."
-data-hi="अपने स्मार्टफोन और निजी जानकारी को सुरक्षित रखें।">
-
-Protect your smartphone and personal information.
-
-</p>
-
-<button onclick="toggleArticle(this)"
-data-en="Read Full Article"
-data-hi="पूरा लेख पढ़ें">
-
-Read Full Article
-
-</button>
+</div>
 
 <div class="details">
 
-<h4>मोबाइल सुरक्षा के 5 तरीके</h4>
+<h4>मोबाइल सुरक्षित रखने के 5 तरीके</h4>
 
 <ul>
 <li>मजबूत स्क्रीन लॉक रखें।</li>
@@ -770,17 +898,107 @@ Read Full Article
 <li>जरूरी डेटा का बैकअप रखें।</li>
 </ul>
 
-<p><strong>लेखक: Gyanova Team</strong></p>
+<strong>Gyanova Team</strong>
+
+</div>
+</article>
+
+
+<article class="article"
+data-category="technology"
+data-keywords="internet browser website इंटरनेट">
+
+<span class="tag">TECHNOLOGY</span>
+
+<h3>How Does the Internet Work?</h3>
+
+<p>Understand the basic technology behind the internet.</p>
+
+<div class="article-actions">
+
+<button class="read-btn" onclick="toggleArticle(this)">Read Full Article</button>
+
+<button class="share-btn" onclick="shareArticle(this)">↗ Share</button>
 
 </div>
 
+<div class="details">
+
+<h4>इंटरनेट क्या है?</h4>
+
+<p>इंटरनेट दुनिया भर के कंप्यूटर और डिवाइस को जोड़ने वाला एक विशाल नेटवर्क है।</p>
+
+<h4>इंटरनेट कैसे काम करता है?</h4>
+
+<p>जब आप किसी वेबसाइट का पता खोलते हैं, तो आपका ब्राउज़र सर्वर से जानकारी माँगता है और सर्वर उस जानकारी को आपके डिवाइस तक पहुँचाता है।</p>
+
+<h4>निष्कर्ष</h4>
+
+<p>इंटरनेट आधुनिक संचार, शिक्षा और व्यवसाय का महत्वपूर्ण हिस्सा है।</p>
+
+<strong>Gyanova Team</strong>
+
+</div>
+</article>
+
+
+<article class="article"
+data-category="earning"
+data-keywords="digital skills online business डिजिटल स्किल">
+
+<span class="tag">ONLINE EARNING</span>
+
+<h3>5 Digital Skills for the Future</h3>
+
+<p>Learn skills that can help you explore digital opportunities.</p>
+
+<div class="article-actions">
+
+<button class="read-btn" onclick="toggleArticle(this)">Read Full Article</button>
+
+<button class="share-btn" onclick="shareArticle(this)">↗ Share</button>
+
+</div>
+
+<div class="details">
+
+<h4>भविष्य के लिए 5 डिजिटल स्किल</h4>
+
+<ul>
+<li>AI Tools का इस्तेमाल</li>
+<li>Video Editing</li>
+<li>Graphic Design</li>
+<li>Web Development</li>
+<li>Digital Marketing</li>
+</ul>
+
+<p>किसी भी स्किल में सफलता के लिए नियमित अभ्यास, अनुभव और मेहनत जरूरी है।</p>
+
+<strong>Gyanova Team</strong>
+
+</div>
 </article>
 
 </div>
 
 <p id="noResults" hidden>
-कोई लेख नहीं मिला।
+कोई लेख नहीं मिला। दूसरा शब्द खोजें।
 </p>
+
+</section>
+
+
+<section class="wrap">
+
+<div class="newsletter">
+
+<h2>Knowledge Is Power!</h2>
+
+<p>Keep learning. Keep growing. Build your future with Gyanova.</p>
+
+<a href="#articles" class="btn">Start Learning →</a>
+
+</div>
 
 </section>
 
@@ -789,20 +1007,20 @@ Read Full Article
 
 <div class="note">
 
-<h2 data-en="About Gyanova"
-data-hi="Gyanova के बारे में">
+<h2>About Gyanova</h2>
 
-About Gyanova
-
-</h2>
-
-<p data-en="Gyanova is a knowledge platform dedicated to technology, education and online earning. Our mission is to make useful information simple and accessible to everyone."
-data-hi="Gyanova एक ज्ञान प्लेटफॉर्म है। हमारा उद्देश्य टेक्नोलॉजी, शिक्षा और ऑनलाइन कमाई की उपयोगी जानकारी हर व्यक्ति तक आसान भाषा में पहुँचाना है।">
-
-Gyanova is a knowledge platform dedicated to technology,
-education and online earning.
-
+<p>
+Gyanova is a knowledge-based digital platform
+created to provide useful information about
+Technology, Education and Online Earning.
 </p>
+
+<p>
+Our mission is to make digital knowledge simple,
+practical and accessible to everyone.
+</p>
+
+<a href="about.html" class="btn">Know More →</a>
 
 </div>
 
@@ -811,29 +1029,22 @@ education and online earning.
 
 <section class="wrap" id="contact">
 
-<h2 class="section-title"
-data-en="Contact Us"
-data-hi="संपर्क करें">
+<h2 class="section-title">Contact Us</h2>
 
-Contact Us
-
-</h2>
-
-<p class="sub"
-data-en="For suggestions, corrections and business enquiries, contact the Gyanova team."
-data-hi="सुझाव, सुधार और बिजनेस से जुड़ी जानकारी के लिए Gyanova टीम से संपर्क करें।">
-
+<p class="sub">
 For suggestions, corrections and business enquiries,
 contact the Gyanova team.
-
 </p>
 
-<p>
-📧 Email:
+<div class="card">
+
+<p>📧 Email:</p>
+
 <a href="mailto:bhagat9508307166@gmail.com">
 bhagat9508307166@gmail.com
 </a>
-</p>
+
+</div>
 
 </section>
 
@@ -842,18 +1053,14 @@ bhagat9508307166@gmail.com
 
 <div class="note">
 
-<h2 data-en="Privacy Policy"
-data-hi="गोपनीयता नीति">
+<h2>Privacy Policy</h2>
 
-Privacy Policy
-
-</h2>
-
-<p data-en="Gyanova respects your privacy. We do not ask visitors to share sensitive personal information through this website. External services, if added, may have their own privacy policies."
-data-hi="Gyanova आपकी गोपनीयता का सम्मान करता है। हम इस वेबसाइट पर आगंतुकों से संवेदनशील निजी जानकारी साझा करने के लिए नहीं कहते। भविष्य में जोड़ी जाने वाली बाहरी सेवाओं की अपनी गोपनीयता नीतियाँ हो सकती हैं।">
-
+<p>
 Gyanova respects your privacy.
-
+We do not ask visitors to share sensitive
+personal information through this website.
+External services, if added, may have their
+own privacy policies.
 </p>
 
 </div>
@@ -869,30 +1076,38 @@ Gyanova respects your privacy.
 Gyan<span>ova</span>
 </div>
 
-<p data-en="Learn More. Grow More. Earn More."
-data-hi="ज्यादा सीखें। आगे बढ़ें। बेहतर कमाएँ।">
+<p>Learn More. Grow More. Earn More.</p>
 
-Learn More. Grow More. Earn More.
-
-</p>
-
-<br>
+<div class="footer-links">
 
 <a href="#home">Home</a>
-<a href="#about">About</a>
+
+<a href="about.html">About Us</a>
+
 <a href="#contact">Contact</a>
+
 <a href="#privacy">Privacy Policy</a>
+
+</div>
 
 <p class="small">
 © <span id="year"></span> Gyanova. All Rights Reserved.
 </p>
 
+<p class="small">
+Knowledge for Everyone.
+</p>
+
 </footer>
+
+
+<button id="topBtn" aria-label="Back to top">↑</button>
 
 
 <script>
 
 let lang="en";
+
 let activeCategory="all";
 
 const search=document.getElementById("search");
@@ -930,15 +1145,56 @@ setLanguage(lang==="en"?"hi":"en");
 };
 
 
+document.getElementById("themeBtn").onclick=()=>{
+
+document.body.classList.toggle("dark");
+
+const dark=document.body.classList.contains("dark");
+
+document.getElementById("themeBtn").textContent=
+dark?"☀️":"🌙";
+
+localStorage.setItem("gyanovaTheme",dark?"dark":"light");
+
+};
+
+
+if(localStorage.getItem("gyanovaTheme")==="dark"){
+
+document.body.classList.add("dark");
+
+document.getElementById("themeBtn").textContent="☀️";
+
+}
+
+
+document.getElementById("menuBtn").onclick=()=>{
+
+document.getElementById("navigation").classList.toggle("open");
+
+};
+
+
+document.querySelectorAll("#navigation a").forEach(a=>{
+
+a.addEventListener("click",()=>{
+
+document.getElementById("navigation").classList.remove("open");
+
+});
+
+});
+
+
 function toggleArticle(button){
 
-const details=button.nextElementSibling;
+const details=button.parentElement.nextElementSibling;
 
 details.classList.toggle("show");
 
 button.textContent=details.classList.contains("show")
-?(lang==="en"?"Read Less":"कम पढ़ें")
-:(lang==="en"?"Read Full Article":"पूरा लेख पढ़ें");
+?"Read Less"
+:"Read Full Article";
 
 }
 
@@ -1008,9 +1264,62 @@ filterArticles();
 
 search.addEventListener("input",filterArticles);
 
-search.addEventListener("keydown",e=>{
-if(e.key==="Enter") filterArticles();
+
+function shareArticle(button){
+
+const article=button.closest("article");
+
+const title=article.querySelector("h3").innerText;
+
+const url=window.location.href.split("#")[0];
+
+if(navigator.share){
+
+navigator.share({
+title:title,
+text:"Read this useful article on Gyanova",
+url:url
+}).catch(()=>{});
+
+}else if(navigator.clipboard){
+
+navigator.clipboard.writeText(url).then(()=>{
+alert("Article link copied!");
 });
+
+}else{
+
+alert("Please copy the website link from your browser.");
+
+}
+
+}
+
+
+window.addEventListener("scroll",()=>{
+
+const scrollTop=document.documentElement.scrollTop;
+
+const height=document.documentElement.scrollHeight-
+document.documentElement.clientHeight;
+
+document.getElementById("progress").style.width=
+(height>0?(scrollTop/height)*100:0)+"%";
+
+document.getElementById("topBtn").style.display=
+scrollTop>300?"block":"none";
+
+});
+
+
+document.getElementById("topBtn").onclick=()=>{
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+};
 
 </script>
 
